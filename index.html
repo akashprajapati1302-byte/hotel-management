@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Metro Malpur - Premium Booking</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <!-- Welcome Overlay -->
+    <div id="welcome-overlay" class="welcome-overlay">
+        <div class="welcome-content">
+            <h1>Hotel Metro Malpur</h1>
+            <p>A charming boutique hotel experience.</p>
+            <button id="enter-hotel-btn" class="btn-primary">Enter Hotel</button>
+        </div>
+    </div>
+
+
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="logo.png" alt="Hotel Metro Malpur Logo" class="logo">
+            <h1>HOTEL METRO <span style="font-size: 0.8em; opacity: 0.8; padding-left: 5px;">MALPUR</span></h1>
+        </div>
+        <div class="nav-links" id="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <div class="nav-dropdown">
+                <a href="#rooms" class="nav-dropbtn">Rooms ▾</a>
+                <div class="nav-dropdown-content">
+                    <a href="javascript:void(0)" onclick="startBooking('room', 1)">Standard Room</a>
+                    <a href="javascript:void(0)" onclick="startBooking('room', 2)">Deluxe Room</a>
+                    <a href="javascript:void(0)" onclick="startBooking('room', 3)">Grand Suite</a>
+                </div>
+            </div>
+            <div class="nav-dropdown" id="events-nav">
+                <a href="#events" class="nav-dropbtn">Events ▾</a>
+                <div class="nav-dropdown-content">
+                    <a href="javascript:void(0)" onclick="startBooking('banquet', 1)">Wedding</a>
+                    <a href="javascript:void(0)" onclick="startBooking('banquet', 2)">Birthday Party</a>
+                    <a href="javascript:void(0)" onclick="startBooking('banquet', 3)">Corporate Event</a>
+                    <a href="javascript:void(0)" onclick="startBooking('banquet', 4)">Anniversary</a>
+                    <a href="javascript:void(0)" onclick="startBooking('banquet', 5)">Baby Shower</a>
+                    <a href="javascript:void(0)" onclick="startBooking('banquet', 6)">Other Event</a>
+                </div>
+            </div>
+            <a href="#dining">Dining</a>
+            <a href="admin.html" id="admin-link" style="display: none; color: var(--primary); font-weight: bold;">Admin Dashboard</a>
+            <a href="staff.html" id="staff-link" style="display: none; color: #10b981; font-weight: bold;">Staff Portal</a>
+            <div id="user-info" style="display: flex; align-items: center; gap: 1rem;">
+                <a href="login.html" id="auth-link">Login</a>
+                <span id="username-display" style="display: none; color: var(--text-main); font-weight: 500;"></span>
+                <a href="javascript:void(0)" id="logout-btn" onclick="logout()" style="display: none; color: #ef4444;">Logout</a>
+            </div>
+            <button class="btn-book-nav" onclick="scrollToBooking()">Book Now</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in">
+            <h1 class="hero-title">Experience Unmatched Luxury</h1>
+            <p class="hero-subtitle">Modasa's Premier Business & Leisure Destination - Now in Malpur Highway</p>
+            <div class="hero-actions">
+                <button class="btn-hero-primary" onclick="scrollToBooking()">Plan Your Stay</button>
+                <button class="btn-hero-secondary"
+                    onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Explore More</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- About Section -->
+        <section id="about" class="about-section card fade-in">
+            <div class="section-badge">ABOUT US</div>
+            <h2>The Legacy of Hospitality</h2>
+            <div class="grid-2" style="align-items: center; gap: 4rem;">
+                <div class="about-text">
+                    <p>Welcome to <strong>Hotel Metro & Restaurant</strong>, where luxury meets convenience. Located on
+                        the bustling Malpur-Modasa Highway, we offer a dedicated haven for tired travelers and business
+                        professionals alike.</p>
+                    <p>Our commitment is simple: providing "Grand Suites" and culinary excellence that sets us apart as
+                        Modasa's finest establishment. Whether you're here for a quick lunch or a week-long corporate
+                        stay, every guest is our VIP.</p>
+                    <div class="about-stats" style="display: flex; gap: 2rem; margin-top: 2rem;">
+                        <div class="stat-item">
+                            <h3>25+</h3>
+                            <p>Elite Rooms</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>3+</h3>
+                            <p>Grand Banquets</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>15+</h3>
+                            <p>Cuisines</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?q=80&w=2074&auto=format&fit=crop"
+                        alt="Hotel Metro Exterior" class="rounded-img shadow-lg" style="width: 100%; height: 400px;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Rooms Overview Section -->
+        <section id="rooms" class="rooms-overview card fade-in">
+            <div class="section-badge">ACCOMMODATIONS</div>
+            <h2>Our Signature Stays</h2>
+            <p class="subtitle">Elegance in Every Corner</p>
+            <div class="grid-3" style="margin-top: 3rem;">
+                <div class="room-card card-inner">
+                    <img src="standard-room.png" alt="Standard Room" class="card-img-top">
+                    <div class="card-body">
+                        <h3>Standard Room</h3>
+                        <p>Comfort and essential luxury for the modern traveler.</p>
+                        <ul class="room-features">
+                            <li>🛜 High Speed Wi-Fi</li>
+                            <li>🚿 24/7 Hot Water</li>
+                        </ul>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button class="btn-primary" style="flex: 1;" onclick="startBooking('room', 1)">Reserve Now</button>
+                            <button class="btn-outline" style="flex: 1; border-color: #ff4d4d; color: #ff4d4d; padding: 0.8rem;" onclick="toggleFavorite('Standard Room', 'standard-room.png', 1)">❤️ Save</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="room-card card-inner">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=2074&auto=format&fit=crop"
+                        alt="Deluxe Room" class="card-img-top">
+                    <div class="card-body">
+                        <h3>Deluxe Room</h3>
+                        <p>Spacious living with premium finishes and city views.</p>
+                        <ul class="room-features">
+                            <li>📺 Smart Entertainment</li>
+                            <li>☕ Mini-Refresh Bar</li>
+                        </ul>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button class="btn-primary" style="flex: 1;" onclick="startBooking('room', 2)">Reserve Now</button>
+                            <button class="btn-outline" style="flex: 1; border-color: #ff4d4d; color: #ff4d4d; padding: 0.8rem;" onclick="toggleFavorite('Deluxe Room', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=2074&auto=format&fit=crop', 2)">❤️ Save</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="room-card card-inner">
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=2070&auto=format&fit=crop"
+                        alt="Grand Suite" class="card-img-top">
+                    <div class="card-body special-badge">
+                        <h3>Grand Suite</h3>
+                        <p>The pinnacle of luxury with personalized services.</p>
+                        <ul class="room-features">
+                            <li>🛋️ Private Lounge</li>
+                            <li>🛡️ Premium Security</li>
+                        </ul>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button class="btn-primary" style="flex: 1;" onclick="startBooking('room', 3)">Reserve Now</button>
+                            <button class="btn-outline" style="flex: 1; border-color: #ff4d4d; color: #ff4d4d; padding: 0.8rem;" onclick="toggleFavorite('Grand Suite', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=2070&auto=format&fit=crop', 3)">❤️ Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites Section -->
+        <section id="favorites-section" class="card fade-in hidden" style="margin-top: 2rem;">
+            <div class="section-badge" style="background: rgba(255, 77, 77, 0.1); color: #ff4d4d;">YOUR FAVORITES</div>
+            <h2>Saved Accommodations</h2>
+            <p class="subtitle">Rooms you've marked as favorites</p>
+            <div id="favorites-grid" class="grid-3" style="margin-top: 2rem;">
+                <!-- Dynamically populated via JS -->
+            </div>
+            <p id="no-favorites-msg" style="text-align: center; color: var(--text-muted); display: none; margin-top: 2rem;">You haven't saved any rooms yet.</p>
+        </section>
+
+        <!-- Dining & Events Spotlight -->
+        <div class="grid-2" style="margin-top: 2rem;">
+            <section id="dining" class="card fade-in">
+                <div class="section-badge">DINING</div>
+                <h2>Metro Cafe & Restaurant</h2>
+                <p class="subtitle">A Symphony of Flavors</p>
+                <p style="margin: 1.5rem 0;">From traditional Gujrati Thalis to international Italian and Chinese
+                    cuisines, our master chefs curate an unforgettable dining experience.</p>
+                <div class="dining-features">
+                    <span>🍲 Traditional Thalis</span>
+                    <span>🍝 International Menu</span>
+                </div>
+                <button class="btn-outline" onclick="startBooking('lunch')">Table Reservation</button>
+            </section>
+            <section id="events" class="card fade-in">
+                <div class="section-badge">EVENTS</div>
+                <h2>Banquets & Celebrations</h2>
+                <p class="subtitle">Moments That Last Forever</p>
+                <p style="margin: 1.5rem 0;">Host your weddings, corporate meetings, and family gatherings in our grand
+                    air-conditioned banquet halls.</p>
+                <div class="event-features">
+                    <span>💍 Wedding Bliss</span>
+                    <span>🏢 Corporate Ready</span>
+                </div>
+                <button class="btn-outline" onclick="startBooking('banquet')">Inquire Venue</button>
+            </section>
+        </div>
+        
+        <!-- Today's Specials Section (NEW) -->
+        <section id="specials" class="card fade-in" style="margin-top: 4rem;">
+            <div class="section-badge">TODAY'S SPECIALS</div>
+            <h2>Chef's Signature Creations</h2>
+            <p class="subtitle">Hand-picked delicacies for a royal experience</p>
+            
+            <div class="grid-3" style="margin-top: 3rem; gap: 2rem;">
+                <div class="room-card card-inner">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=2070&auto=format&fit=crop" alt="Sunrise Special Breakfast" class="card-img-top" style="height: 300px; object-fit: cover;">
+                    <div class="card-body">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <h3>Sunrise Special Breakfast</h3>
+                            <span style="font-weight: bold; color: var(--primary); font-size: 1.2rem;">₹200</span>
+                        </div>
+                        <p>Unlimited Indian Breakfast including Poha, Idli, Vada, Paratha, Curd, Tea, and Fresh Juice.</p>
+                        <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="startBooking('breakfast', 9)">Order Breakfast Special</button>
+                    </div>
+                </div>
+
+                <div class="room-card card-inner">
+                    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=2036&auto=format&fit=crop" alt="Maharaja Special Lunch" class="card-img-top" style="height: 300px; object-fit: cover;">
+                    <div class="card-body">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <h3>Maharaja Special Lunch</h3>
+                            <span style="font-weight: bold; color: var(--primary); font-size: 1.2rem;">₹550</span>
+                        </div>
+                        <p>A grand assortment of 12 traditional items including Paneer Lababdar, Dal Makhani, Kesari Pulao, and premium sweets.</p>
+                        <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="startBooking('lunch', 7)">Order Lunch Special</button>
+                    </div>
+                </div>
+                
+                <div class="room-card card-inner">
+                    <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=2070&auto=format&fit=crop" alt="Grand Emperor Dinner" class="card-img-top" style="height: 300px; object-fit: cover;">
+                    <div class="card-body">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <h3>Grand Emperor Dinner</h3>
+                            <span style="font-weight: bold; color: var(--primary); font-size: 1.2rem;">₹750</span>
+                        </div>
+                        <p>Our most luxurious dinner set. Features Charcoal-grilled Kebabs, Shahi Paneer, Zafrani Biryani, and artisanal desserts.</p>
+                        <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="startBooking('dinner', 8)">Order Dinner Special</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Exclusive Experiences (NEW High-Level Section) -->
+        <section id="experiences" class="card fade-in wide-card" style="margin-top: 4rem;">
+            <div class="section-badge">AMENITIES</div>
+            <h2>Elite Amenities</h2>
+            <p class="subtitle">Indulge in moments curated for the connoisseur</p>
+            <div class="grid-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="experience-item" style="text-align: center;">
+                    <img
+                        src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2070&auto=format&fit=crop">
+                    <h3>Metro Serenity Spa</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Traditional Indian wellness therapies for
+                        the soul.</p>
+                </div>
+                <div class="experience-item" style="text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?q=80&w=2070&auto=format&fit=crop" 
+                        alt="Vedic Healing" class="rounded-img shadow-lg"
+                        style="width: 100%; height: 250px; object-fit: cover; margin-bottom: 1.5rem;">
+                    <h3>Vedic Healing Center</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Deep rejuvenation with ancient herbal treatments.</p>
+                </div>
+                <div class="experience-item" style="text-align: center;">
+                    <img src="elite-concierge.png" alt="Elite Concierge" class="rounded-img shadow-lg"
+                        style="width: 100%; height: 250px; object-fit: cover; margin-bottom: 1.5rem;">
+                    <h3>Elite Concierge</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Personalized assistance for your every need.
+                    </p>
+                </div>
+                <div class="experience-item" style="text-align: center;">
+                    <img
+                        src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?q=80&w=2070&auto=format&fit=crop">
+                    <h3>The Sky Lounge</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Breathtaking tea and views overlooking the
+                        city.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banquet Video Explore Section -->
+        <section id="video-tour" class="card fade-in" style="margin-top: 4rem; max-width: 100%; padding: 2rem;">
+            <div class="section-badge">VIRTUAL TOUR</div>
+            <h2>Bespoke Celebrations</h2>
+            <p class="subtitle">Witness the grandeur of the ballrooms that have hosted legends</p>
+            <div class="video-container"
+                style="position: relative; width: 100%; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 30px 60px rgba(0,0,0,0.8);">
+                <video autoplay loop muted playsinline
+                    style="width: 100%; display: block; object-fit: cover; max-height: 550px;">
+                    <source src="https://videos.pexels.com/video-files/3163534/3163534-hd_1920_1080_30fps.mp4"
+                        type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div
+                    style="position: absolute; bottom: 0; left: 0; right: 0; padding: 3rem; background: linear-gradient(transparent, rgba(5,7,10,1)); text-align: center;">
+                    <h3 style="color: var(--primary); font-size: 1.8rem; letter-spacing: 2px;">Bespoke Events</h3>
+                    <p style="color: #fff; margin-top: 0.5rem; opacity: 0.8; font-style: italic;">Where every
+                        celebration becomes a lasting memory</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="card fade-in wide-card" style="margin-top: 4rem;">
+            <div class="section-badge">GUEST EXPERIENCES</div>
+            <h2>Reviews & Ratings</h2>
+            <p class="subtitle">Hear what our esteemed guests have to say</p>
+            
+            <div class="grid-2" style="margin-top: 2rem; align-items: start;">
+                <!-- Review List -->
+                <div id="reviews-list" style="display: flex; flex-direction: column; gap: 1.5rem; max-height: 500px; overflow-y: auto; padding-right: 1rem;">
+                    <!-- Reviews will be injected here -->
+                </div>
+                
+                <!-- Review Form -->
+                <div class="card-inner" style="padding: 2rem; background: rgba(26, 54, 93, 0.02); border: 1px solid var(--border);">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Leave a Review</h3>
+                    <form id="review-form">
+                        <div class="input-group">
+                            <label>Your Name</label>
+                            <input type="text" id="review-name" required placeholder="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label>Rating</label>
+                            <select id="review-rating" required style="font-size: 1.2rem; padding: 0.8rem 1rem; width: 100%; border: 1px solid var(--border);">
+                                <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                                <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                                <option value="3">⭐⭐⭐ (3/5)</option>
+                                <option value="2">⭐⭐ (2/5)</option>
+                                <option value="1">⭐ (1/5)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Your Experience</label>
+                            <textarea id="review-text" required placeholder="Tell us about your stay..." style="width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 2px; font-family: inherit; resize: vertical; min-height: 100px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="margin-top: 0;">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- EMI Calculator Section -->
+        <section id="emi-calculator" class="card fade-in wide-card" style="margin-top: 4rem;">
+            <div class="section-badge">FINANCE YOUR EVENT</div>
+            <h2>EMI Calculator</h2>
+            <p class="subtitle">Plan your grand weddings and events with easy monthly installments</p>
+            
+            <div class="grid-2" style="margin-top: 2rem; align-items: start;">
+                <div class="card-inner" style="padding: 2rem; background: rgba(26, 54, 93, 0.02); border: 1px solid var(--border);">
+                    <form id="emi-form">
+                        <div class="input-group">
+                            <label>Event Cost / Loan Amount (₹)</label>
+                            <input type="number" id="emi-amount" required placeholder="e.g. 150000" min="1000">
+                        </div>
+                        <div class="input-group">
+                            <label>Interest Rate (% p.a.)</label>
+                            <input type="number" id="emi-rate" required placeholder="e.g. 10" step="0.1" min="1">
+                        </div>
+                        <div class="input-group">
+                            <label>Loan Tenure (Months)</label>
+                            <input type="number" id="emi-tenure" required placeholder="e.g. 12" min="1">
+                        </div>
+                        <button type="button" class="btn-primary" onclick="calculateEMI()" style="margin-top: 1rem; width: 100%;">Calculate EMI</button>
+                    </form>
+                </div>
+                
+                <div class="card-inner" style="padding: 2.5rem; text-align: center; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-md);">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem; font-family: 'Playfair Display', serif;">Your Monthly EMI</h3>
+                    <div style="font-size: 3.5rem; font-weight: 700; color: #fbbf24; font-family: 'Playfair Display', serif; line-height: 1;" id="emi-result">₹0</div>
+                    
+                    <div style="margin-top: 2.5rem; display: flex; justify-content: space-between; border-top: 1px dashed var(--border); padding-top: 1.5rem;">
+                        <div style="text-align: left;">
+                            <span style="font-size: 0.85rem; color: var(--text-muted); display: block; text-transform: uppercase; letter-spacing: 1px;">Total Interest</span>
+                            <strong style="color: var(--text-main); font-size: 1.3rem;" id="emi-total-interest">₹0</strong>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="font-size: 0.85rem; color: var(--text-muted); display: block; text-transform: uppercase; letter-spacing: 1px;">Total Payment</span>
+                            <strong style="color: var(--text-main); font-size: 1.3rem;" id="emi-total-payment">₹0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Flow Trigger (The existing sections) -->
+        <div id="booking-anchor" style="height: 100px;"></div>
+        <!-- Customer Details Section (Hidden by default, shown on 'Book Now') -->
+        <section id="customer-section" class="card fade-in hidden">
+            <div class="section-header">
+                <h2>Guest Information</h2>
+                <button class="btn-close" onclick="closeBooking()">×</button>
+            </div>
+            <p class="subtitle">Modasa's Premier Business & Leisure Destination - Now in Malpur Highway</p>
+            <form id="customer-form">
+                <div class="input-group">
+                    <label for="c-name">Customer Name</label>
+                    <input type="text" id="c-name" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label for="c-contact">Contact Number</label>
+                    <input type="number" id="c-contact" min="1" max="10000000000">
+                </div>
+                <div class="input-group">
+                    <label for="c-age">Age</label>
+                    <input type="number" id="c-age" min="18" max="99">
+                </div>
+                <button type="submit" class="btn-primary">Proceed to Booking</button>
+            </form>
+        </section>
+
+        <!-- Professional Amenities Section to show this isn't just a bill generator -->
+        <section id="amenities-section" class="card fade-in" style="margin-top: 2rem; max-width: 900px;">
+            <h2>Elite Amenities</h2>
+            <p class="subtitle">Designed for Your Absolute Comfort & Convenience</p>
+            <div class="grid-3"
+                style="text-align: left; padding: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                <div class="amenity-item">
+                    <h3 style="color:var(--primary); margin-bottom: 0.3rem; font-size: 1.1rem;">🛜 High-Speed Wi-Fi</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Complimentary seamless connectivity.</p>
+                </div>
+                <div class="amenity-item">
+                    <h3 style="color:var(--primary); margin-bottom: 0.3rem; font-size: 1.1rem;">❄️ Pure AC Rooms</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Climate-controlled luxury living.</p>
+                </div>
+                <div class="amenity-item">
+                    <h3 style="color:var(--primary); margin-bottom: 0.3rem; font-size: 1.1rem;">🍽️ Multi-Cuisine Cafe
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Indian, Oriental, and Continental delights.
+                    </p>
+                </div>
+                <div class="amenity-item">
+                    <h3 style="color:var(--primary); margin-bottom: 0.3rem; font-size: 1.1rem;">🛏️ Cloud Beds</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Extra comfort for a restful night.</p>
+                </div>
+                <div class="amenity-item">
+                    <h3 style="color:var(--primary); margin-bottom: 0.3rem; font-size: 1.1rem;">🏙️ Prime Location</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Opp. Near Balaji Dalbati, Malpur Highway.
+                    </p>
+                </div>
+                <div class="amenity-item">
+                    <h3 style="color:var(--primary); margin-bottom: 0.3rem; font-size: 1.1rem;">🛡️ 24/7 Security</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Fully monitored and safe environment.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call Staff / Concierge Widget -->
+        <div class="concierge-widget fade-in" id="concierge-widget">
+            <div class="concierge-bubble" id="concierge-bubble">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h4 style="color:var(--primary); margin: 0;">At Your Service</h4>
+                    <button onclick="toggleConciergeBubble()" style="background:none; border:none; font-size:1.2rem; cursor:pointer; color:var(--text-muted);">✕</button>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Need anything? Call our staff instantly.</p>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <select id="staff-service-type" style="padding: 8px; border: 1px solid var(--border); border-radius: 4px; width: 100%; font-size: 0.85rem;">
+                        <option value="Room Service">Room Service</option>
+                        <option value="Housekeeping">Housekeeping</option>
+                        <option value="Luggage Assistance">Luggage</option>
+                        <option value="Emergency">Emergency</option>
+                    </select>
+                    <select id="staff-member-select" style="padding: 8px; border: 1px solid var(--border); border-radius: 4px; width: 100%; font-size: 0.85rem;">
+                        <option value="">Any Staff</option>
+                    </select>
+                    <textarea id="staff-call-message" placeholder="Type your request or question here..." style="padding: 8px; border: 1px solid var(--border); border-radius: 4px; width: 100%; font-size: 0.85rem; resize: vertical; min-height: 60px;"></textarea>
+                    <button class="btn-primary" style="margin-top: 0; padding: 8px 15px; width: 100%;" onclick="callStaff()">Send Request</button>
+                </div>
+            </div>
+            <div class="concierge-btn" onclick="toggleConciergeBubble()">
+                🛎️
+            </div>
+        </div>
+
+        <div id="realtime-calculator" class="hidden fade-in"
+            style="position: fixed; bottom: 30px; right: 30px; z-index: 1000;">
+            <div class="card" style="padding: 1.5rem; width: 280px; border-color: var(--primary);">
+                <h4 style="color:var(--primary); margin-bottom: 10px; font-family: 'Playfair Display', serif;">
+                    Reservation Balance</h4>
+                <p id="live-total" style="font-size: 2rem; font-weight: 700; color: var(--primary);">₹0</p>
+                <p id="live-desc" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">Awaiting your
+                    selection...</p>
+            </div>
+        </div>
+        <section id="services-section" class="hidden fade-in">
+            <h2>Select a Service</h2>
+            <div class="services-grid">
+                <div class="service-card has-img" onclick="selectService('room')">
+                    <img src="card_room.png" alt="Book a Room" class="card-img">
+                    <div class="card-content">
+                        <h3>Book a Room</h3>
+                        <p>Experience luxury stays.</p>
+                    </div>
+                </div>
+                <div class="service-card has-img" onclick="selectService('banquet')">
+                    <img src="card_banquet.png" alt="Banquet Hall" class="card-img">
+                    <div class="card-content">
+                        <h3>Banquet Hall</h3>
+                        <p>Host your grand events.</p>
+                    </div>
+                </div>
+                <div class="service-card has-img" onclick="selectService('breakfast')">
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?q=80&w=2070&auto=format&fit=crop" alt="Breakfast" class="card-img">
+                    <div class="card-content">
+                        <h3>Breakfast</h3>
+                        <p>Fresh & Healthy start.</p>
+                    </div>
+                </div>
+                <div class="service-card has-img" onclick="selectService('lunch')">
+                    <img src="card_lunch.png" alt="Lunch" class="card-img">
+                    <div class="card-content">
+                        <h3>Lunch</h3>
+                        <p>Delicious mid-day meals.</p>
+                    </div>
+                </div>
+                <div class="service-card has-img" onclick="selectService('dinner')">
+                    <img src="card_dinner.png" alt="Dinner" class="card-img">
+                    <div class="card-content">
+                        <h3>Dinner</h3>
+                        <p>Exquisite dining experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Room Availability Grid Section -->
+        <section id="select-room-section" class="hidden fade-in card wide-card">
+            <h2>Select Available Room</h2>
+            <p class="subtitle">Please pick a room to proceed with your booking</p>
+            <div id="room-grid" class="room-grid">
+                <!-- Dynamically populated via JS -->
+            </div>
+            <div class="actions" style="margin-top: 2rem;">
+                <button type="button" class="btn-secondary" onclick="goBack('select-room-section')">Back to
+                    Services</button>
+            </div>
+        </section>
+
+        <!-- Room Booking Section -->
+        <section id="room-section" class="service-form hidden fade-in card wide-card">
+            <h2>Book a Room</h2>
+            <form id="room-form">
+                <label class="section-label">Select Room Category:</label>
+                <div class="horizontal-options">
+                    <label class="opt-card">
+                        <input type="radio" name="roomType" value="1" required>
+                        <div class="opt-content">
+                            <img src="standard-room.png" alt="Standard Room">
+                            <h4>Standard Room</h4>
+                            <p>₹1500/day</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="roomType" value="2">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=2074&auto=format&fit=crop" alt="Deluxe Room">
+                            <h4>Deluxe Room</h4>
+                            <p>₹2500/day</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="roomType" value="3">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=2070&auto=format&fit=crop" alt="Grand Suite">
+                            <h4>Grand Suite</h4>
+                            <p>₹4500/day</p>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Check-in Date</label>
+                        <input type="date" id="room-checkin" required min="">
+                    </div>
+                    <div class="input-group">
+                        <label>Check-out Date</label>
+                        <input type="date" id="room-checkout" required min="">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Number of Days</label>
+                        <input type="number" id="room-days" required min="1" value="1">
+                    </div>
+                    <div class="input-group">
+                        <label>Conditioning</label>
+                        <select id="room-ac" required>
+                            <option value="1">AC (+₹1000/day)</option>
+                            <option value="2" selected>Non-AC (+₹0)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Food Package</label>
+                    <select id="room-food" required>
+                        <option value="4" selected>No Food</option>
+                        <option value="1">Dinner (+₹500/day)</option>
+                        <option value="2">Lunch (+₹400/day)</option>
+                        <option value="3">Lunch & Dinner (+₹800/day)</option>
+                    </select>
+                </div>
+
+                <h3 style="margin-top:20px; color:var(--text-main); font-size:1.2rem;">Premium Add-ons</h3>
+                <div class="addons-container">
+                    <label class="addon-checkbox">
+                        <input type="checkbox" id="addon-airport" value="1500">
+                        <span>VIP Airport Transfer (₹1500)</span>
+                    </label>
+                    <label class="addon-checkbox">
+                        <input type="checkbox" id="addon-spa" value="2500">
+                        <span>All-Access Spa Pass (₹2500)</span>
+                    </label>
+                    <div id="spa-options" class="hidden" style="margin-left: 25px; margin-top: 5px;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 5px;">Choose Treatment (Show Down Option):</label>
+                        <select id="spa-treatment" style="padding: 5px; border-radius: 4px; border: 1px solid var(--border); width: 200px; font-size: 0.85rem;">
+                            <option value="Standard">Standard Therapy (+₹0)</option>
+                            <option value="Aroma">Aroma Therapy (+₹500)</option>
+                            <option value="Deep">Deep Tissue (+₹800)</option>
+                            <option value="Vedic">Vedic Rejuvenation (+₹1200)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3 style="margin-top:20px; color:var(--text-main); font-size:1.2rem;">Offers & Discounts</h3>
+                <div class="input-group" style="margin-bottom: 2rem;">
+                    <label>Discount Code (Optional)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="room-discount-code" placeholder="e.g. WELCOME10" style="flex: 1; text-transform: uppercase;">
+                        <button type="button" class="btn-secondary" style="width: auto; margin: 0; padding: 0.8rem 1.5rem;" onclick="applyDiscount()">Apply</button>
+                    </div>
+                    <p id="discount-msg" style="font-size: 0.85rem; margin-top: 5px; color: var(--text-muted);"></p>
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn-secondary" onclick="goBack('room-section')">Back</button>
+                    <button type="submit" class="btn-primary">Generate Bill</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Banquet Hall Section -->
+        <section id="banquet-section" class="service-form hidden fade-in card wide-card">
+            <h2>Banquet Hall</h2>
+            <form id="banquet-form">
+                <label class="section-label">Select Event Type:</label>
+                <div class="horizontal-options">
+                    <label class="opt-card">
+                        <input type="radio" name="banquetEvent" value="1" required>
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop" alt="Wedding">
+                            <h4>Wedding</h4>
+                            <p>₹15000</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="banquetEvent" value="2">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1530103862676-fa8c9d3433b7?q=80&w=2070&auto=format&fit=crop" alt="Birthday Party">
+                            <h4>Birthday Event</h4>
+                            <p>₹12000</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="banquetEvent" value="3">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=2070&auto=format&fit=crop" alt="Corporate">
+                            <h4>Corporate</h4>
+                            <p>₹10000</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="banquetEvent" value="4">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=2070&auto=format&fit=crop" alt="Anniversary">
+                            <h4>Anniversary</h4>
+                            <p>₹17000</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="banquetEvent" value="5">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1519225495810-758eb53004e1?q=80&w=2070&auto=format&fit=crop" alt="Baby Shower">
+                            <h4>Baby Shower</h4>
+                            <p>₹8000</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="banquetEvent" value="6">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop" alt="Other Event">
+                            <h4>Other</h4>
+                            <p>₹25000</p>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <label>Number of Persons</label>
+                    <input type="number" id="banquet-persons" required min="1" value="50">
+                </div>
+
+                <h3 style="margin-top:20px; color:var(--text-main); font-size:1.2rem;">Cake Options</h3>
+                <div class="input-group">
+                    <label>Cake Order Base (₹500/kg)</label>
+                    <select id="banquet-cake-choice">
+                        <option value="2" selected>No Cake</option>
+                        <option value="1">Include Cake</option>
+                    </select>
+                </div>
+                <div class="input-group hidden" id="cake-weight-group">
+                    <label>Cake Weight (in grams)</label>
+                    <input type="number" id="banquet-cake-weight" value="0" min="0" step="500">
+                </div>
+
+                <div class="input-group">
+                    <label>Dinner Option</label>
+                    <select id="banquet-dinner" required>
+                        <option value="3" selected>No Dinner</option>
+                        <option value="1">Veg Dinner (₹500 per person)</option>
+                        <option value="2">Non-Veg Dinner (₹700 per person)</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn-secondary" onclick="goBack('banquet-section')">Back</button>
+                    <button type="submit" class="btn-primary">Generate Bill</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Food Section (Lunch/Dinner) -->
+        <section id="food-section" class="service-form hidden fade-in card wide-card">
+            <h2 id="food-title">Food Booking</h2>
+            <form id="food-form">
+                <label class="section-label">Select Ultimate Thali:</label>
+                <div class="horizontal-options">
+                    <label class="opt-card">
+                        <input type="radio" name="foodThali" value="1" required>
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?q=80&w=2070&auto=format&fit=crop" alt="Gujrati Thali">
+                            <h4>Gujrati</h4>
+                            <p>₹250</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="foodThali" value="2">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?q=80&w=2070&auto=format&fit=crop" alt="South Indian Thali">
+                            <h4>South Indian</h4>
+                            <p>₹300</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="foodThali" value="3">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1606471191009-63994c53433b?q=80&w=2027&auto=format&fit=crop" alt="Punjabi Thali">
+                            <h4>Punjabi</h4>
+                            <p>₹350</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="foodThali" value="4">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1526318896980-cf78c088247c?q=80&w=2070&auto=format&fit=crop" alt="Chinese Thali">
+                            <h4>Chinese</h4>
+                            <p>₹400</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="foodThali" value="5">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?q=80&w=2070&auto=format&fit=crop" alt="Italian Thali">
+                            <h4>Italian</h4>
+                            <p>₹450</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="foodThali" value="6">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?q=80&w=2070&auto=format&fit=crop" alt="Other Thali">
+                            <h4>Other</h4>
+                            <p>₹500</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="foodThali" value="7">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=2036&auto=format&fit=crop" alt="Maharaja Special">
+                            <h4>Maharaja Special</h4>
+                            <p>₹550</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="foodThali" value="8">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=2070&auto=format&fit=crop" alt="Grand Emperor">
+                            <h4>Grand Emperor</h4>
+                            <p>₹750</p>
+                        </div>
+                    </label>
+                    <label class="opt-card">
+                        <input type="radio" name="foodThali" value="9">
+                        <div class="opt-content">
+                            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=2070&auto=format&fit=crop" alt="Morning Special">
+                            <h4>Morning Special</h4>
+                            <p>₹200</p>
+                        </div>
+                    </label>
+                </div>
+
+                <h3 style="margin-top:20px; color:var(--text-main); font-size:1.2rem;">Refreshments</h3>
+                <div class="addons-container">
+                    <label class="addon-checkbox">
+                        <input type="checkbox" id="addon-drink" value="150">
+                        <span>Luxury Welcome Drink (₹150)</span>
+                    </label>
+                    <label class="addon-checkbox">
+                        <input type="checkbox" id="addon-dessert" value="200">
+                        <span>Extra Gourmet Dessert (₹200)</span>
+                    </label>
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn-secondary" onclick="goBack('food-section')">Back</button>
+                    <button type="submit" class="btn-primary">Generate Bill</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Payment Method Modal -->
+        <section id="payment-modal" class="hidden fade-in card receipt-card" style="max-width: 500px;">
+            <div class="section-badge">SECURE PAYMENT</div>
+            <h2>Complete Your Booking</h2>
+            <p class="subtitle" style="margin-bottom: 1.5rem;">Choose your preferred payment method</p>
+
+            <div style="text-align: center; margin: 1rem 0 2.5rem;">
+                <div
+                    style="background: rgba(26, 54, 93, 0.03); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; border: 1px dashed var(--border);">
+                    <p
+                        style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;">
+                        Amount to Pay</p>
+                    <p id="payment-amount-display"
+                        style="font-size: 2.5rem; color: var(--primary); font-weight: 700; font-family: 'Playfair Display', serif;">
+                        ₹0</p>
+                </div>
+
+                <div style="display: grid; gap: 1rem;" id="payment-options-list">
+                    <button class="payment-option-btn" onclick="showUPIDetails()">
+                        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div
+                                    style="width: 40px; height: 40px; background: #673ab7; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                    📱</div>
+                                <div style="text-align: left;">
+                                    <strong style="display: block; font-size: 1.1rem;">Pay via UPI</strong>
+                                    <span style="font-size: 0.8rem; opacity: 0.7;">GPay, PhonePe, Paytm, Any UPI</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <img src="https://www.vectorlogo.zone/logos/google_pay/google_pay-icon.svg" style="width: 24px; height: 24px;">
+                                <img src="https://www.vectorlogo.zone/logos/phonepe/phonepe-icon.svg" style="width: 20px; height: 20px;">
+                                <img src="https://www.vectorlogo.zone/logos/paytm/paytm-icon.svg" style="width: 28px; height: 28px;">
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="payment-option-btn" onclick="processPayment('Online')">
+                        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div
+                                    style="width: 40px; height: 40px; background: #3399cc; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                    💳</div>
+                                <div style="text-align: left;">
+                                    <strong style="display: block; font-size: 1.1rem;">Credit/Debit Card</strong>
+                                    <span style="font-size: 0.8rem; opacity: 0.7;">Netbanking, Wallets via Razorpay</span>
+                                </div>
+                            </div>
+                            <img src="https://razorpay.com/assets/razorpay-glyph.svg" alt="Razorpay"
+                                style="width: 24px; opacity: 0.8;">
+                        </div>
+                    </button>
+
+                    <button class="payment-option-btn" onclick="processPayment('Cash')"
+                        style="border-color: var(--border);">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div
+                                style="width: 40px; height: 40px; background: #4ade80; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                💵</div>
+                            <div style="text-align: left;">
+                                <strong style="display: block; font-size: 1.1rem;">Pay at Hotel</strong>
+                                <span style="font-size: 0.8rem; opacity: 0.7;">Cash or Card on Arrival</span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- UPI QR Section (Hidden by default) -->
+                <div id="upi-qr-container" class="hidden" style="margin-top: 1rem; animation: fadeIn 0.3s ease-out;">
+                    <div style="background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 2rem; box-shadow: var(--shadow-sm); text-align: center;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3 style="font-size: 1.1rem; margin: 0;">Scan to Pay</h3>
+                            <button onclick="hideUPIDetails()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted);">✕</button>
+                        </div>
+                        
+                        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; display: inline-block;">
+                            <img src="" id="upi-qr-image" alt="UPI QR Code" style="width: 220px; height: 220px; display: block;">
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;">UPI ID</p>
+                            <strong style="font-size: 1.2rem; color: var(--primary);">hotelmetro@upi</strong>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 2rem;">
+                            <img src="https://www.vectorlogo.zone/logos/google_pay/google_pay-icon.svg" style="width: 32px; height: 32px;">
+                            <img src="https://www.vectorlogo.zone/logos/phonepe/phonepe-icon.svg" style="width: 28px; height: 28px;">
+                            <img src="https://www.vectorlogo.zone/logos/paytm/paytm-icon.svg" style="width: 36px; height: 36px;">
+                        </div>
+                        
+                        <button class="btn-primary" style="margin-top: 0; width: 100%;" onclick="processPayment('UPI')">
+                            Verify & Confirm Payment
+                        </button>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem;">Click after you have completed the transaction in your UPI app.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn-link" onclick="cancelPayment()"
+                    style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem; background: none; border: none; cursor: pointer;">←
+                    Go back and modify booking</button>
+            </div>
+
+            <div
+                style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: center; gap: 10px; opacity: 0.6;">
+                <span style="font-size: 0.7rem; letter-spacing: 1px;">SECURED BY</span>
+                <img src="https://razorpay.com/assets/razorpay-logo.svg" alt="Razorpay" style="height: 15px;">
+            </div>
+        </section>
+
+
+        <!-- Bill Modal -->
+        <section id="bill-modal" class="hidden fade-in card receipt-card">
+            <h2>Booking Complete!</h2>
+            <div id="bill-content" class="receipt-content">
+                <!-- Dynamically generated bill is inserted here -->
+            </div>
+            
+            <div id="post-payment-review" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--border);">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">How was your booking experience?</h3>
+                <form id="quick-review-form">
+                    <div style="display: flex; gap: 10px; margin-bottom: 1rem;">
+                        <select id="quick-review-rating" required style="font-size: 1.1rem; padding: 0.8rem; border: 1px solid var(--border); border-radius: 4px; flex: 1;">
+                            <option value="" disabled selected>Rate your experience...</option>
+                            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                            <option value="3">⭐⭐⭐ (3/5)</option>
+                            <option value="2">⭐⭐ (2/5)</option>
+                            <option value="1">⭐ (1/5)</option>
+                        </select>
+                    </div>
+                    <textarea id="quick-review-text" required placeholder="Share your thoughts with us..." style="width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 4px; resize: vertical; min-height: 80px; margin-bottom: 1rem;"></textarea>
+                    <button type="submit" class="btn-primary" style="margin-top: 0; padding: 0.8rem;">Submit Review</button>
+                </form>
+                <div id="quick-review-thanks" class="hidden" style="text-align: center; color: #4ade80; padding: 1rem; background: rgba(74, 222, 128, 0.1); border-radius: 4px; font-weight: 500;">
+                    Thank you! Your feedback helps us improve.
+                </div>
+            </div>
+
+            <button class="btn-secondary" style="width: 100%; margin-top: 1.5rem;" onclick="location.reload()">Create New Reservation</button>
+        </section>
+
+    </main>
+
+    <footer id="main-footer" class="fade-in"
+        style="margin-top: auto; padding: 4rem 2rem; text-align: center; width: 100%;">
+        <h3 style="color:var(--primary); font-size: 1.8rem; letter-spacing: 2px; margin-bottom: 1rem;">Hotel Metro &
+            Restaurant Malpur</h3>
+        <p style="color:var(--text-muted); line-height: 1.6;">Opp.near a balaji dalbati, malpur Highway,<br>malpur,
+            Aravali, Gujarat - 383315</p>
+        <p style="color:var(--text-muted); margin-top: 1rem; font-weight: 500;">
+            <span style="color:var(--primary);">📞</span> +7016122445|
+            <span style="color:var(--primary);">📧</span> hotelmetro@gmail.com
+        </p>
+        <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 30px;">
+            <a href="#"
+                style="color: var(--text-muted); text-decoration: none; font-size: 0.8rem; letter-spacing: 2px;">FACEBOOK</a>
+            <a href="#"
+                style="color: var(--text-muted); text-decoration: none; font-size: 0.8rem; letter-spacing: 2px;">INSTAGRAM</a>
+            <a href="admin.html" id="admin-link"
+                style="color: var(--primary); text-decoration: none; font-size: 0.8rem; font-weight: 600; display: none; letter-spacing: 2px;">ADMIN
+                CONCIERGE</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.75rem; letter-spacing: 1px;">© 2026 HOTEL METRO & RESTAURANT MALPUR.
+            ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <!-- Royal Concierge Widget -->
+    <div class="concierge-widget" id="concierge-widget">
+        <div class="concierge-btn" onclick="toggleConciergeBubble()">🛎️</div>
+        <div class="concierge-bubble" id="concierge-bubble">
+            <h4 style="color: var(--primary); font-family: 'Playfair Display', serif; margin-bottom: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Metro Concierge</h4>
+            
+            <div style="display: flex; gap: 5px; margin-bottom: 1rem;">
+                <button id="tab-call" onclick="showConciergeTab('call')" style="flex: 1; padding: 5px; font-size: 0.7rem; border-radius: 4px; border: none; background: var(--primary); color: white; cursor: pointer;">Call Staff</button>
+                <button id="tab-service" onclick="showConciergeTab('service')" style="flex: 1; padding: 5px; font-size: 0.7rem; border-radius: 4px; border: none; background: rgba(255,255,255,0.1); color: white; cursor: pointer;">Order Service</button>
+            </div>
+
+            <div id="concierge-call-view">
+                <select id="staff-service-type" style="width:100%; margin-bottom:0.5rem; padding:0.4rem; border-radius:4px; border:none; font-size:0.8rem;">
+                    <option value="General">General Inquiry</option>
+                    <option value="Room Service">Room Service</option>
+                    <option value="Housekeeping">Housekeeping</option>
+                    <option value="Technical">Technical Support</option>
+                    <option value="Emergency">Emergency</option>
+                </select>
+                
+                <select id="staff-member-select" style="width:100%; margin-bottom:0.5rem; padding:0.4rem; border-radius:4px; border:none; font-size:0.8rem;">
+                    <option value="">Any Staff</option>
+                </select>
+                
+                <textarea id="staff-call-message" placeholder="Type your request here (e.g. Room 101 -> need water)" style="width:100%; height:60px; padding:0.5rem; border-radius:4px; border:none; font-size:0.8rem; margin-bottom:0.5rem; resize:none;"></textarea>
+                
+                <button class="btn-primary" style="width:100%; padding:0.5rem; font-size:0.8rem;" onclick="callStaff()">Send Request</button>
+            </div>
+
+            <div id="concierge-service-view" class="hidden">
+                <p style="font-size: 0.75rem; color: #fff; opacity: 0.8; margin-bottom: 0.5rem;">Select a service to add to your bill:</p>
+                <select id="guest-service-select" style="width:100%; margin-bottom:0.5rem; padding:0.4rem; border-radius:4px; border:none; font-size:0.8rem;">
+                    <option value="">Loading services...</option>
+                </select>
+                <div id="service-price-display" style="font-size: 0.8rem; color: var(--primary); margin-bottom: 0.8rem; font-weight: bold;"></div>
+                <button class="btn-primary" style="width:100%; padding:0.5rem; font-size:0.8rem; background: #4ade80;" onclick="orderGuestService()">Order & Add to Bill</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Auth Check
+        window.addEventListener('load', () => {
+            const userStr = localStorage.getItem('user');
+            const authLink = document.getElementById('auth-link');
+            const usernameDisplay = document.getElementById('username-display');
+            const logoutBtn = document.getElementById('logout-btn');
+            const adminLinks = document.querySelectorAll('#admin-link');
+            const staffLink = document.getElementById('staff-link');
+
+            if (userStr) {
+                const user = JSON.parse(userStr);
+                if (authLink) authLink.style.display = 'none';
+                if (usernameDisplay) {
+                    usernameDisplay.style.display = 'inline';
+                    usernameDisplay.textContent = `${user.username} (${user.role})`;
+                }
+                if (logoutBtn) logoutBtn.style.display = 'inline';
+                
+                if (user.role === 'admin') {
+                    adminLinks.forEach(link => link.style.display = 'inline');
+                } else if (user.role === 'staff') {
+                    if (staffLink) staffLink.style.display = 'inline';
+                }
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.reload();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Hotel Metro Malpur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1.1">
+</head>
+<body class="auth-body">
+    <div class="card auth-card fade-in" style="margin: 2rem; max-width: 450px;">
+        <div class="logo-container" style="justify-content: center; margin-bottom: 1.5rem;">
+            <h1>HOTEL METRO <span style="font-size: 0.6em; opacity: 0.7; letter-spacing: 2px;">MALPUR</span></h1>
+        </div>
+
+        <!-- Role Switcher Tabs -->
+        <div class="role-tabs" style="display: flex; background: rgba(0,0,0,0.05); border-radius: 8px; padding: 4px; margin-bottom: 2rem;">
+            <button class="role-tab active" onclick="setRole('customer')" id="tab-customer">Guest</button>
+            <button class="role-tab" onclick="setRole('staff')" id="tab-staff">Staff</button>
+            <button class="role-tab" onclick="setRole('admin')" id="tab-admin">Admin</button>
+        </div>
+        
+        <h2 id="login-title">Guest Login</h2>
+        <p class="subtitle" id="login-subtitle">Access your membership and booking services</p>
+        
+        <form id="login-form">
+            <input type="hidden" id="login-role" value="customer">
+            <div class="input-group">
+                <label for="identifier">Username or Email</label>
+                <input type="text" id="identifier" required placeholder="Enter username or email">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="Enter password">
+            </div>
+            <div id="error-message" style="color: #ef4444; background: rgba(239, 68, 68, 0.1); padding: 0.8rem; border-radius: 8px; text-align: center; margin-bottom: 1rem; display: none; font-size: 0.9rem;"></div>
+            <button type="submit" class="btn-primary" id="login-btn">Login as Guest</button>
+        </form>
+
+        <div id="auth-footer" style="display: flex; justify-content: space-between; margin-top: 1.5rem; font-size: 0.9rem;">
+            <a href="forgot-password.html" style="color: var(--text-muted); text-decoration: none;">Forgot Password?</a>
+            <span style="color: var(--text-muted);" id="signup-prompt">
+                New guest? <a href="signup.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Sign up</a>
+            </span>
+        </div>
+        <p style="text-align: center; margin-top: 1.5rem;">
+            <a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">&larr; Back to Home</a>
+        </p>
+    </div>
+
+    <style>
+        .role-tab {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        .role-tab.active {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        /* Role Specific Themes */
+        body.staff-mode .btn-primary { background: #10b981; border-color: #10b981; }
+        body.staff-mode .role-tab.active { color: #10b981; }
+        body.admin-mode .btn-primary { background: #8b5cf6; border-color: #8b5cf6; }
+        body.admin-mode .role-tab.active { color: #8b5cf6; }
+    </style>
+
+    <script>
+        function setRole(role) {
+            document.getElementById('login-role').value = role;
+            
+            // UI Updates
+            const title = document.getElementById('login-title');
+            const subtitle = document.getElementById('login-subtitle');
+            const btn = document.getElementById('login-btn');
+            const footer = document.getElementById('auth-footer');
+            
+            document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+            document.body.classList.remove('staff-mode', 'admin-mode');
+            
+            if (role === 'customer') {
+                document.getElementById('tab-customer').classList.add('active');
+                title.innerText = "Guest Login";
+                subtitle.innerText = "Access your membership and booking services";
+                btn.innerText = "Login as Guest";
+                document.getElementById('signup-prompt').style.display = 'inline';
+            } else if (role === 'staff') {
+                document.getElementById('tab-staff').classList.add('active');
+                document.body.classList.add('staff-mode');
+                title.innerText = "Staff Login";
+                subtitle.innerText = "Employee portal for service management";
+                btn.innerText = "Login to Staff Portal";
+                document.getElementById('signup-prompt').style.display = 'none';
+            } else if (role === 'admin') {
+                document.getElementById('tab-admin').classList.add('active');
+                document.body.classList.add('admin-mode');
+                title.innerText = "Admin Console";
+                subtitle.innerText = "Restricted access for hotel management";
+                btn.innerText = "Secure Admin Login";
+                document.getElementById('signup-prompt').style.display = 'none';
+            }
+        }
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const identifier = document.getElementById('identifier').value;
+            const password = document.getElementById('password').value;
+            const selectedRole = document.getElementById('login-role').value;
+            const errorMsg = document.getElementById('error-message');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            
+            errorMsg.style.display = 'none';
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Authenticating...';
+            submitBtn.disabled = true;
+            
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ identifier, password })
+                });
+                
+                const data = await res.json();
+                if (res.ok) {
+                    // Check if the user's actual role matches what they selected (optional security layer)
+                    // Check if the user's actual role matches what they selected
+                    if (data.user.role !== selectedRole) {
+                         errorMsg.textContent = `Access denied: You are logged in as ${data.user.role}, not ${selectedRole}.`;
+                         errorMsg.style.display = 'block';
+                         submitBtn.textContent = originalText;
+                         submitBtn.disabled = false;
+                         return;
+                    }
+
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    // Redirect based on role
+                    if (data.user.role === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else if (data.user.role === 'staff') {
+                        window.location.href = 'staff.html';
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                } else {
+                    errorMsg.textContent = data.error || 'Login failed';
+                    errorMsg.style.display = 'block';
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            } catch (err) {
+                errorMsg.textContent = 'Server error. Please try again later.';
+                errorMsg.style.display = 'block';
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
